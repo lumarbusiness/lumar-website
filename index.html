@@ -672,6 +672,13 @@ main.pg > section:not(.hero):not(.phead) > .wrap{animation:pg .4s ease-out both}
 @media(max-width:560px){.bidpill b{font-size:24px}.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{border-radius:16px}.card .info{padding:11px 12px 13px;gap:1px 6px}.card .brand{font-size:13px}.card .price{font-size:18px}.card .model{font-size:12px}.badge{top:8px;left:8px;font-size:11px;padding:4px 9px}.tray .ov{display:none}.row4{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto)}.f2{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}footer .wrap>div:first-child{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}footer .wrap>div:first-child .logo{margin:0;font-size:32px;flex-basis:100%}footer p{font-size:13px;margin:0}footer b{font-size:13px;margin-bottom:6px}footer a{font-size:13px;padding:3px 0}footer.band{padding-top:40px;padding-bottom:20px}.legal{margin-top:24px;padding-top:14px;font-size:11px;gap:4px}.rc{width:280px}.prog div{font-size:0}.filters{grid-template-columns:minmax(0,1fr)}}
 
 /* visual upgrade 27-11 */
+@media(max-width:760px){.sellband .insp{display:none}}
+@media(max-width:560px){.rq .tr{gap:10px;padding:3px 0}.rq + .rq{margin-top:10px}
+.rc{width:210px;height:142px;padding:14px;border-radius:14px;gap:6px}
+.rc svg{width:11px;height:11px}
+.rc q{font-size:16px;line-height:1.2}
+.rc small{font-size:11.5px;margin-top:3px;-webkit-line-clamp:1;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.rc .who{font-size:12px;gap:7px}.rc .av{width:24px;height:24px;font-size:11px}}
 .mark .ws span{display:inline-block;opacity:0;transform:translateY(60%);filter:blur(6px);animation:wsIn .9s var(--ease) forwards}
 @keyframes wsIn{to{opacity:1;transform:none;filter:blur(0)}}
 .vw img.refl{position:absolute;left:0;top:100%;width:100%;height:100%;margin-top:2px;transform:scaleY(-1);opacity:.2;pointer-events:none;-webkit-mask:linear-gradient(to top,#000 0,transparent 38%);mask:linear-gradient(to top,#000 0,transparent 38%)}
@@ -683,7 +690,7 @@ main.pg > section:not(.hero):not(.phead) > .wrap{animation:pg .4s ease-out both}
 @media(max-width:560px){.rq::before,.rq::after{width:16%;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}}
 @media(min-width:1001px){.filters{position:sticky;top:84px;z-index:20;padding:10px;margin-inline:-10px;border-radius:999px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid transparent;transition:top .5s var(--ease),box-shadow .4s,border-color .4s}
 .filters.stuck{border-color:var(--line);box-shadow:0 18px 40px -28px rgba(20,19,17,.45)}
-body:has(.top.slim) .filters{top:66px}}
+}
 .spec td{font:400 20px/1.25 "Instrument Serif",serif;letter-spacing:.01em}
 .spec th{font-size:13px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;padding-top:16px}
 .js .spec.rv{opacity:1;transform:none}
@@ -703,9 +710,6 @@ body:has(.top.slim) .filters{top:66px}}
 @media(prefers-reduced-motion:reduce){.slot{animation:none!important}}
 .nav{transition:padding .5s var(--ease)}
 .logo{transition:opacity .5s,font-size .5s var(--ease)}
-.top.slim .nav{padding-top:9px;padding-bottom:9px}
-.top.slim .logo{font-size:24px}
-.top.solid.slim{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
 footer.band{padding:34px max(5vw,16px) 22px}
 .fbar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap}
 footer .flogo{display:flex;align-items:baseline;gap:10px;padding:0;color:var(--vitink);font:400 34px/1 "Instrument Serif",serif;letter-spacing:.06em}
@@ -1671,7 +1675,7 @@ function reveal(){document.querySelectorAll(".rv:not(.in)").forEach(el=>io?io.ob
 const top=document.getElementById("top"),menu=document.getElementById("menu");
 const onScroll=()=>{const sol=window.scrollY>40;top.classList.toggle("solid",sol);top.classList.toggle("onhero",!sol&&!!document.getElementById("hero"))};
 let lastY=0;
-window.addEventListener("scroll",()=>{onScroll();const y=window.scrollY;if(Math.abs(y-lastY)>4){top.classList.toggle("slim",y>lastY&&y>160&&!sw.classList.contains("open"));lastY=y}if(y<160)top.classList.remove("slim");const f=document.querySelector(".filters");if(f)f.classList.toggle("stuck",f.getBoundingClientRect().top<100&&y>200)},{passive:true});
+window.addEventListener("scroll",()=>{onScroll();const y=window.scrollY;const f=document.querySelector(".filters");if(f)f.classList.toggle("stuck",f.getBoundingClientRect().top<100&&y>200)},{passive:true});
 const setMenu=o=>{menu.classList.toggle("on",o);menu.setAttribute("aria-hidden",String(!o))};
 document.getElementById("bg").addEventListener("click",()=>setMenu(true));
 document.getElementById("mx").addEventListener("click",()=>setMenu(false));
