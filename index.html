@@ -82,10 +82,33 @@ p{margin:0}
 .pop .fine{font-size:12px;color:var(--muted);padding:8px 12px 6px;margin:6px 0 0;border-top:1px solid var(--line)}
 .burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
 .burger span{display:block;width:24px;height:1.5px;background:currentColor;margin:6px auto}
-.menu{position:fixed;inset:0;z-index:80;background:var(--vit);color:var(--vitink);display:flex;flex-direction:column;justify-content:center;padding:0 8vw;gap:6px;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .7s var(--ease);visibility:hidden}
+.menu{position:fixed;inset:0;z-index:80;justify-content:flex-start!important;padding:18px max(5vw,16px) max(22px,env(safe-area-inset-bottom))!important;background:var(--vit);color:var(--vitink);display:flex;flex-direction:column;justify-content:center;padding:0 8vw;gap:6px;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .7s var(--ease);visibility:hidden}
 .menu.on{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible}
-.menu a{font:400 46px/1.2 "Instrument Serif",serif;text-decoration:none}
-.menu .x{position:absolute;top:18px;right:max(5vw,16px);width:44px;height:44px;border:0;background:none;color:inherit;font-size:30px;cursor:pointer}
+.mtop{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.menu .mlogo{font:400 26px/1 "Instrument Serif",serif;letter-spacing:.08em;text-decoration:none;color:var(--vitink)}
+.mlinks{display:grid;gap:2px;margin:clamp(40px,10vh,90px) 0 24px}
+.mlinks a{display:block;overflow:hidden;text-decoration:none;font:400 clamp(40px,11vw,52px)/1.15 "Instrument Serif",serif;color:#6f685c;transition:color .3s}
+.mlinks a.on{color:var(--vitink)}
+.mlinks a span{display:inline-block;transform:translateY(105%);transition:transform .8s var(--ease)}
+.menu.on .mlinks a span{transform:none}
+.menu.on .mlinks a:nth-child(1) span{transition-delay:.18s}.menu.on .mlinks a:nth-child(2) span{transition-delay:.25s}.menu.on .mlinks a:nth-child(3) span{transition-delay:.32s}.menu.on .mlinks a:nth-child(4) span{transition-delay:.39s}
+.mnew{margin-top:auto;display:flex;gap:14px;align-items:center;padding:12px;border-radius:20px;background:#1d1a15;border:1px solid #2c271f;text-decoration:none;color:var(--vitink);opacity:0;transform:translateY(14px);transition:opacity .6s .45s,transform .8s .45s var(--ease)}
+.menu.on .mnew{opacity:1;transform:none}
+.mnew:empty{display:none}
+.mnew .mi{width:72px;height:72px;flex:none;border-radius:14px;background:radial-gradient(circle at 50% 42%,#faf6ef,var(--beige) 75%);overflow:hidden;position:relative}
+.mnew .mi img,.mnew .mi svg{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
+.mnew .mi img.cover{inset:0;width:100%;height:100%;object-fit:cover}
+.mnew small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--gold);margin-bottom:3px}
+.mnew b{display:block;font:400 21px/1.15 "Instrument Serif",serif}
+.mnew em{font-style:normal;font-size:13px;color:var(--vitmuted)}
+.mnew .ar2{margin-left:auto;width:38px;height:38px;flex:none;border-radius:50%;border:1px solid #3a342a;display:grid;place-items:center;font-size:15px}
+.mfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;font-size:13px;color:var(--vitmuted)}
+.mset{display:flex;gap:14px}.mset button{border:0;background:none;color:inherit;font:inherit;padding:4px 0;cursor:pointer}.mset b{color:var(--vitink);font-weight:600}
+.msoc{display:flex;gap:16px}.msoc a{text-decoration:none;color:inherit}
+.burger span{transition:transform .4s var(--ease)}
+.menu .x{position:relative;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
+.menu .x span{position:absolute;left:10px;top:21px;width:24px;height:1.5px;background:currentColor;transition:transform .6s .2s var(--ease);transform:rotate(0)}
+.menu.on .x span:first-child{transform:rotate(45deg)}.menu.on .x span:last-child{transform:rotate(-45deg)}
 
 /* custom dropdown */
 .dd{position:relative}
@@ -334,7 +357,6 @@ p{margin:0}
 .featq figcaption{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
 .featq figcaption b{color:var(--ink)}
 .rvhow{margin-left:auto;font-size:13px;color:var(--muted)}
-@media(min-width:561px){.featq{margin-inline:auto;justify-items:center;text-align:center}.featq figcaption{justify-content:center;flex-wrap:wrap}.featq .rvhow{flex-basis:100%;margin:6px 0 0;text-align:center}}
 .rvpol{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);max-width:760px}
 .rvpol a{color:inherit}
 .featq .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:13px;font-weight:600}
@@ -759,8 +781,10 @@ footer .fmeta a{display:inline;padding:0;font-size:12.5px}
   </div>
 </header>
 <div class="menu" id="menu" aria-hidden="true">
-  <button class="x" id="mx" aria-label="Sluiten">×</button>
-  <a href="#home">Home</a><a href="#collectie" data-i="nav_col"></a><a href="#aanbieden" data-i="nav_sell"></a><a href="#over" data-i="nav_about"></a>
+  <div class="mtop"><a class="mlogo" href="#home">LUMAR</a><button class="x" id="mx" aria-label="Sluiten"><span></span><span></span></button></div>
+  <nav class="mlinks"><a href="#home" data-r="home"><span>Home</span></a><a href="#collectie" data-r="collectie"><span data-i="nav_col"></span></a><a href="#aanbieden" data-r="aanbieden"><span data-i="nav_sell"></span></a><a href="#over" data-r="over"><span data-i="nav_about"></span></a></nav>
+  <a class="mnew" id="mnew" href="#collectie"></a>
+  <div class="mfoot"><div class="mset" id="mset"></div><div class="msoc"><a href="https://www.instagram.com/lumar.watches/" target="_blank" rel="noopener">Instagram</a><a href="https://www.vinted.nl/member/287831145" target="_blank" rel="noopener">Vinted</a></div></div>
 </div>
 
 <main id="app"></main>
@@ -1678,10 +1702,24 @@ const top=document.getElementById("top"),menu=document.getElementById("menu");
 const onScroll=()=>{const sol=window.scrollY>40;top.classList.toggle("solid",sol);top.classList.toggle("onhero",!sol&&!!document.getElementById("hero"))};
 let lastY=0;
 window.addEventListener("scroll",()=>{onScroll();const y=window.scrollY;const f=document.querySelector(".filters");if(f)f.classList.toggle("stuck",f.getBoundingClientRect().top<100&&y>200)},{passive:true});
-const setMenu=o=>{menu.classList.toggle("on",o);menu.setAttribute("aria-hidden",String(!o))};
+const fillMenu=()=>{
+ const r=(location.hash.slice(1)||"home").split("-")[0];
+ menu.querySelectorAll(".mlinks a").forEach(a=>a.classList.toggle("on",a.dataset.r===r||(r==="horloge"&&a.dataset.r==="collectie")||(r==="inruilen"&&a.dataset.r==="aanbieden")));
+ const w=WATCHES.filter(x=>x.st!=="sold")[0],mn=document.getElementById("mnew");
+ mn.innerHTML=w?`<span class="mi">${pic(w)}</span><span style="min-width:0"><small>${t("new_t").toUpperCase()}</small><b>${esc(w.brand)} ${esc(w.model)}</b><em>${money(w.price)}</em></span><span class="ar2" aria-hidden="true">→</span>`:"";
+ if(w)mn.href="#horloge-"+w.id;
+ document.getElementById("mset").innerHTML=`<button data-ml="${lang==="nl"?"en":"nl"}">${lang==="nl"?"<b>NL</b> · EN":"NL · <b>EN</b>"}</button><button data-mc>${["EUR","USD","GBP","CHF"].map(c=>c===cur?`<b>${c}</b>`:c).join(" · ")}</button>`;
+};
+const setMenu=o=>{if(o)fillMenu();menu.classList.toggle("on",o);menu.setAttribute("aria-hidden",String(!o));document.documentElement.style.overflow=o?"hidden":""};
+document.getElementById("mset").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.ml){lang=b.dataset.ml;store.set("lumar-lang",lang)}
+ if("mc" in b.dataset){const L=["EUR","USD","GBP","CHF"];cur=L[(L.indexOf(cur)+1)%L.length];store.set("lumar-cur",cur)}
+ renderSwitch();route(true);fillMenu();
+});
 document.getElementById("bg").addEventListener("click",()=>setMenu(true));
 document.getElementById("mx").addEventListener("click",()=>setMenu(false));
-menu.addEventListener("click",e=>{if(e.target.tagName==="A")setMenu(false)});
+menu.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
 function splitHeads(){
  document.querySelectorAll("h2.rv, .rv > h2, .head h2, .revhead h3").forEach(h=>{
   if(h.dataset.sp)return;h.dataset.sp=1;
