@@ -272,6 +272,8 @@ p{margin:0}
 .badge{position:absolute;z-index:2;top:16px;left:16px;font:600 13px Manrope,sans-serif;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px)}
 .badge.sold{background:var(--ink);color:#fff}
 .badge.res{color:var(--warn)}
+.badge.soon{background:var(--gold);color:#1a1814}
+.psoon{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:rgba(196,164,107,.14);border:1px solid rgba(196,164,107,.45);font-size:15px;line-height:1.5}
 .card .info{padding:18px 20px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
 .card .brand{font-weight:700}
 .card .price{font:400 26px/1 "Instrument Serif",serif;white-space:nowrap}
@@ -430,7 +432,7 @@ footer p{font-size:15px;margin-bottom:8px}
 .pprice{font:400 56px/1 "Instrument Serif",serif;white-space:nowrap}
 .status{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--beige2)}
 .status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.status.av{color:var(--ok)}.status.res{color:var(--warn)}.status.sold{color:var(--muted)}
+.status.av{color:var(--ok)}.status.res{color:var(--warn)}.status.soon{color:#8a6a2c}.status.sold{color:var(--muted)}
 .plats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .plat{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:0 20px;border-radius:16px;border:1px solid var(--sand);text-decoration:none;font-weight:600;transition:background .3s,border-color .3s}
 .plat:hover{background:var(--beige2);border-color:var(--ink)}
@@ -821,7 +823,7 @@ sb_t:"Je horloge verkopen? Wij kopen het.",sb_p:"Geen advertenties, geen onderha
 rv_t:"reviews op Vinted",rv_pol:"Over deze reviews: alle reviews komen van kopers op ons <a href=\"https://www.vinted.nl/member/287831145\">Vinted-profiel</a>. Op Vinted kun je alleen een review geven na een afgeronde aankoop. Hier staat een selectie van de geschreven reviews; de score van 5 sterren uit 74 reviews berekent Vinted zelf. Namen zijn afgekort voor de privacy van de kopers. We betalen of belonen niet voor reviews.",rv_all:"Alle reviews op Vinted",
 ab_t:"Twee liefhebbers. Eén eerlijke werkwijze.",ab_p:"LUMAR is opgezet door Luuk en Marijn. We verkopen horloges die we zelf zouden dragen en zeggen eerlijk wat de staat is.",ab_ig:"Volg @lumar.watches",
 f_tag:"Nieuwe en tweedehands horloges, gecontroleerd en eerlijk geprijsd.",f_shop:"Shop",f_follow:"Volg ons",f_info:"Info",f_terms:"Voorwaarden",f_priv:"Privacyverklaring",f_ret:"Retourneren",f_kvk:"KvK-nummer wordt na inschrijving vermeld",
-st_av:"Beschikbaar",st_res:"Gereserveerd",st_sold:"Verkocht",view:"Bekijk horloge",
+st_av:"Beschikbaar",st_res:"Gereserveerd",st_sold:"Verkocht",st_soon:"Binnenkort",soon_note:"Dit horloge is onderweg naar ons en komt binnenkort binnen. Laat je interesse achter, dan hoor je het als eerste zodra hij er is.",view:"Bekijk horloge",
 col_s:"Elk horloge is door ons gecontroleerd. Te koop hier, op Vinted en op Chrono24.",search:"Zoek op merk, model of referentie",allb:"Alle merken",brand:"Merk",sort:"Sorteren",so_new:"Nieuwste eerst",so_lo:"Prijs laag naar hoog",so_hi:"Prijs hoog naar laag",show_sold:"Toon verkocht",n1:"1 horloge",nn:" horloges",empty:"Geen horloges gevonden. Probeer een andere zoekterm of",empty_a:"bied je eigen horloge aan",
 ref:"Referentie",incl:"Inclusief verzending binnen Nederland. Demo-prijs.",conv:" Omgerekend; afrekenen in euro.",interest:"Interesse",soldbtn:"Dit horloge is verkocht",contact:"Mail {m} met referentie {r}, of stuur een DM via {ig}.",
 buy_v:"Koop op Vinted",buy_v2:"Met Vinted-kopersbescherming",buy_c:"Koop op Chrono24",buy_c2:"Met Chrono24-betaling",
@@ -849,7 +851,7 @@ sb_t:"Selling your watch? We'll buy it.",sb_p:"No listings, no haggling with str
 rv_t:"reviews on Vinted",rv_pol:"About these reviews: all reviews come from buyers on our <a href=\"https://www.vinted.nl/member/287831145\">Vinted profile</a>. On Vinted you can only leave a review after a completed purchase. Shown here is a selection of the written reviews; the 5-star score from 74 reviews is calculated by Vinted itself. Names are shortened to protect buyers' privacy. We never pay or reward anyone for reviews.",rv_all:"All reviews on Vinted",
 ab_t:"Two enthusiasts. One honest approach.",ab_p:"LUMAR was founded by Luuk and Marijn. We sell watches we would wear ourselves, and we're honest about their condition.",ab_ig:"Follow @lumar.watches",
 f_tag:"New and pre-owned watches, checked and fairly priced.",f_shop:"Shop",f_follow:"Follow us",f_info:"Info",f_terms:"Terms",f_priv:"Privacy policy",f_ret:"Returns",f_kvk:"Chamber of Commerce number will be listed after registration",
-st_av:"Available",st_res:"Reserved",st_sold:"Sold",view:"View watch",
+st_av:"Available",st_res:"Reserved",st_sold:"Sold",st_soon:"Coming soon",soon_note:"This watch is on its way to us and arrives soon. Register your interest and you will be the first to know when it is in.",view:"View watch",
 col_s:"Every watch has been checked by us. For sale here, on Vinted and on Chrono24.",search:"Search by brand, model or reference",allb:"All brands",brand:"Brand",sort:"Sort",so_new:"Newest first",so_lo:"Price low to high",so_hi:"Price high to low",show_sold:"Show sold",n1:"1 watch",nn:" watches",empty:"No watches found. Try another search or",empty_a:"offer your own watch",
 ref:"Reference",incl:"Including shipping within the Netherlands. Demo price.",conv:" Converted; payment in euros.",interest:"Interested",soldbtn:"This watch has been sold",contact:"Email {m} with reference {r}, or send a DM via {ig}.",
 buy_v:"Buy on Vinted",buy_v2:"With Vinted buyer protection",buy_c:"Buy on Chrono24",buy_c2:"With Chrono24 checkout",
@@ -946,6 +948,7 @@ let uid=0;
 
 /* ---------- watch illustration (demo only) ---------- */
 function watchSVG(L,view){
+ L=L||{shape:"round",dial:"#2a2722",dial2:"#12110e",strap:"br",idx:"dot",date:0,hand:"#efe7cf"}; /* standaard tekening voor een horloge zonder foto's */
  const p="w"+(uid++),cx=150,cy=210;
  const vb=view==="detail"?"85 145 130 130":"0 0 300 420";
  let s=`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Demo"><defs>
@@ -1000,7 +1003,7 @@ function clockSVG(hh,mm){
 }
 
 /* ---------- shared pieces ---------- */
-const badge=w=>`<span class="badge ${w.st==="sold"?"sold":w.st==="res"?"res":""}">${ST(w.st)}</span>`;
+const badge=w=>`<span class="badge ${w.st==="sold"?"sold":w.st==="res"?"res":w.st==="soon"?"soon":""}">${ST(w.st)}</span>`;
 const alt2=w=>w.photos&&w.photos.length>1?`<div class="alt2"><img class="cover" src="${w.photos[1]}" alt="" loading="lazy"></div>`:w.img?`<div class="alt2"><img src="${IMG[w.img]}" alt="" style="transform:scale(1.9)"></div>`:"";
 const card=(w,i=0)=>`<a class="card rv dl${i%3}${w.st==="sold"?" is-sold":""}${alt2(w)?" has2":""}" href="#horloge-${w.id}"><div class="tray">${badge(w)}${pic(w)}${alt2(w)}<div class="ov"><span>${t("view")}</span>${AR}</div></div><div class="info"><span class="brand">${esc(w.brand)}</span><span class="price">${money(w.price)}</span><span class="model">${esc(w.model)} · ${esc(w.ref)}</span></div></a>`;
 const phead=(title,sub,crumbs,extra="")=>`<section class="phead"><div class="grain"></div><div class="wrap">${crumbs?`<div class="crumbs ld">${crumbs}</div>`:""}<h1 class="ld d1">${title}</h1>${sub?`<p class="ld d2">${sub}</p>`:""}${extra}</div></section>`;
@@ -1202,6 +1205,7 @@ function product(w){
  <div class="pbox rv dl1">
   <div class="ptop"><span class="pprice">${money(w.price)}</span><span class="status ${w.st}">${ST(w.st)}</span></div>
   ${cur!=="EUR"?`<p class="muted pconv">${t("conv").trim()}</p>`:""}
+  ${w.st==="soon"?`<p class="psoon">${t("soon_note")}</p>`:""}
   ${w.st==="sold"?`<button class="btn" disabled>${t("soldbtn")}</button><button class="btn ghost" data-alert data-brand="${esc(w.brand)}" data-model="${esc(w.model)}">${t("al_sold")}</button>`
    :`<div class="pcta"><button class="btn" id="ib">${t("interest")} ${AR}</button>${w.st==="av"?`<button class="btn ghost" id="bidb">${t("bid_btn")}</button>`:""}</div>
   ${w.st==="av"?`<a class="ptrade" href="#inruilen-${esc(w.id)}"><span>${t("trade_q")}</span><b>${t("trade_btn")} ${AR}</b></a>`:""}`}
